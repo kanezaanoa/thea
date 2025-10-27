@@ -11,8 +11,9 @@ return new class extends Migration
         Schema::create('parcelles', function (Blueprint $table) {
             $table->id();
             $table->string('nom');
-            $table->string('longitude')->nullable();
-            $table->string('superficie')->nullable();
+            $table->float('latitude')->nullable();
+            $table->float('longitude')->nullable();
+            $table->float('superficie')->nullable();
             $table->string('colline')->nullable();
             $table->timestamps();
         });
