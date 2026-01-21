@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProductionController;
 use App\Http\Controllers\ParcelleController;
@@ -15,9 +16,10 @@ use App\Http\Controllers\AuthController;
 // ============================================
 // ROUTES PUBLIQUES
 // ============================================
+
 // Page d'accueil publique
 Route::get('/', function () {
-    return view('welcome'); // Affiche welcome.blade.php
+    return view('welcome');
 });
 
 // Login
@@ -25,14 +27,14 @@ Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->name('login.post');
 
 // ============================================
-// ROUTES PROTÉGÉES
+// ROUTES PROTÉGÉES (auth)
 // ============================================
 Route::middleware(['auth'])->group(function () {
 
     // Déconnexion
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-    // Dashboard accessible à tous (maintenant sur /dashboard)
+    // Dashboard
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     // ============================================
@@ -45,12 +47,11 @@ Route::middleware(['auth'])->group(function () {
 
     // ============================================
     // ROUTES PRODUCTIONS
-    // Lecture/statistiques → Admin + Vulgarisateur
+    // ============================================
     Route::get('/productions', [ProductionController::class, 'index'])->name('productions.index');
     Route::get('/productions/performance', [ProductionController::class, 'performance'])->name('productions.performance');
     Route::get('/productions/comparatif', [ProductionController::class, 'comparatif'])->name('productions.comparatif');
 
-    // CRUD → uniquement Vulgarisateur
     Route::middleware(['role:Vulgarisateur'])->group(function () {
         Route::get('/productions/create', [ProductionController::class, 'create'])->name('productions.create');
         Route::post('/productions', [ProductionController::class, 'store'])->name('productions.store');
@@ -61,6 +62,7 @@ Route::middleware(['auth'])->group(function () {
 
     // ============================================
     // ROUTES PARCELLES
+    // ============================================
     Route::get('/parcelles', [ParcelleController::class, 'index'])->name('parcelles.index');
 
     Route::middleware(['role:Vulgarisateur'])->group(function () {
@@ -73,6 +75,7 @@ Route::middleware(['auth'])->group(function () {
 
     // ============================================
     // AUTRES RESSOURCES
+    // ============================================
     Route::resource('categories', CategorieController::class)->parameters([
         'categories' => 'categorie'
     ]);
@@ -81,6 +84,7 @@ Route::middleware(['auth'])->group(function () {
 
     // ============================================
     // RAPPORTS
+    // ============================================
     Route::prefix('rapports')->name('rapports.')->group(function () {
         Route::get('/', [RapportController::class, 'index'])->name('index');
         Route::get('/production', [RapportController::class, 'production'])->name('production');
@@ -91,6 +95,7 @@ Route::middleware(['auth'])->group(function () {
 
     // ============================================
     // STATISTIQUES
+    // ============================================
     Route::prefix('statistiques')->name('statistiques.')->group(function () {
         Route::get('/productions', [DashboardController::class, 'statistiquesProductions'])->name('productions');
         Route::get('/parcelles', [DashboardController::class, 'statistiquesParcelles'])->name('parcelles');
@@ -100,6 +105,15 @@ Route::middleware(['auth'])->group(function () {
 
     // ============================================
     // RECHERCHE GLOBALE
+    // ============================================
     Route::get('/recherche', [RapportController::class, 'recherche'])->name('recherche');
 
+    // ============================================
+    // PROFIL
+    // ============================================
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
+
+// **Plus besoin de require auth.php**

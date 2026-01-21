@@ -1,0 +1,84 @@
+@startuml
+    ' THEA - Use Case Diagram: Vulgarisateur (Détaillé)
+
+    skinparam backgroundColor #ffffff
+    skinparam usecaseBorderColor #555
+    skinparam usecaseBackgroundColor #f7f7f7
+    skinparam actorStyle awesome
+    skinparam shadowing false
+    left to right direction
+
+    title THEA - Cas d'utilisation (Vulgarisateur - DÉTAILLÉ)
+
+    actor "Vulgarisateur" as Vulga
+
+    rectangle "Systeme Gestion de la Production Du thé Cas OTB" as System {
+      usecase UC_Login as "Se connecter"
+      
+
+      
+
+      ' Parcelles
+      usecase UC_Parc as "Gérer les parcelles"
+      usecase UC_Parc_C as "Créer une parcelle"
+      usecase UC_Parc_U as "Mettre à jour une parcelle"
+      usecase UC_Parc_D as "Supprimer une parcelle"
+      usecase UC_Parc_S as "Consulter une parcelle"
+
+      ' Catégories de thé
+      usecase UC_Cat as "Gérer les catégories de thé"
+      usecase UC_Cat_C as "Créer une catégorie"
+      usecase UC_Cat_U as "Mettre à jour une catégorie"
+      usecase UC_Cat_D as "Supprimer une catégorie"
+      usecase UC_Cat_S as "Consulter une catégorie"
+
+      ' Périodes
+      usecase UC_Per as "Gérer les périodes"
+      usecase UC_Per_C as "Créer une période"
+      usecase UC_Per_U as "Mettre à jour une période"
+      usecase UC_Per_D as "Supprimer une période"
+      usecase UC_Per_S as "Consulter une période"
+
+      ' Fertilisants
+      usecase UC_Fert as "Gérer les fertilisants"
+      usecase UC_Fert_C as "Créer un fertilisant"
+      usecase UC_Fert_U as "Mettre à jour un fertilisant"
+      usecase UC_Fert_D as "Supprimer un fertilisant"
+      usecase UC_Fert_S as "Consulter un fertilisant"
+
+      ' Rapports / Statistiques (consultation)
+      usecase UC_Rap as "Consulter les rapports"
+      usecase UC_Stats as "Consulter les statistiques"
+    }
+
+    '
+    UC_Parc --> UC_Parc_C : <<include>>
+    UC_Parc --> UC_Parc_U : <<include>>
+    UC_Parc --> UC_Parc_D : <<include>>
+    UC_Parc --> UC_Parc_S : <<include>>
+
+    UC_Cat --> UC_Cat_C : <<include>>
+    UC_Cat --> UC_Cat_U : <<include>>
+    UC_Cat --> UC_Cat_D : <<include>>
+    UC_Cat --> UC_Cat_S : <<include>>
+
+    UC_Per --> UC_Per_C : <<include>>
+    UC_Per --> UC_Per_U : <<include>>
+    UC_Per --> UC_Per_D : <<include>>
+    UC_Per --> UC_Per_S : <<include>>
+
+    UC_Fert --> UC_Fert_C : <<include>>
+    UC_Fert --> UC_Fert_U : <<include>>
+    UC_Fert --> UC_Fert_D : <<include>>
+    UC_Fert --> UC_Fert_S : <<include>>
+
+    ' Associations
+    Vulga --> UC_Login
+    Vulga --> UC_Parc
+    Vulga --> UC_Cat
+    Vulga --> UC_Per
+    Vulga --> UC_Fert
+    Vulga --> UC_Rap
+    Vulga --> UC_Stats
+    
+@enduml

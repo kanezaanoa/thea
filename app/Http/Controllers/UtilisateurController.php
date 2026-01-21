@@ -1,23 +1,12 @@
 <?php
-
 namespace App\Http\Controllers;
 
 use App\Models\Utilisateur;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Auth;
 
 class UtilisateurController extends Controller
 {
-    public function __construct()
-    {
-        // Seul l'admin peut accéder à create et store
-        $this->middleware('role:Admin')->only(['create', 'store']);
-
-        // Les autres actions sont accessibles à tous les utilisateurs connectés
-        $this->middleware('auth');
-    }
-
     // Liste des utilisateurs avec recherche
     public function index(Request $request)
     {
@@ -32,18 +21,18 @@ class UtilisateurController extends Controller
             })
             ->orderBy('nom')
             ->paginate(15)
-            ->appends(['search' => $search]); // pour conserver la recherche dans la pagination
+            ->appends(['search' => $search]);
 
         return view('utilisateurs.index', compact('utilisateurs', 'search'));
     }
 
-    // Formulaire pour créer un nouvel utilisateur (vulgarisateur)
+    // Formulaire pour créer un nouvel utilisateur (accessible à tous pour dev)
     public function create()
     {
         return view('utilisateurs.create');
     }
 
-    // Enregistrer un nouvel utilisateur
+    // Enregistrer un nouvel utilisateur (accessible à tous pour dev)
     public function store(Request $request)
     {
         $validated = $request->validate([
@@ -64,24 +53,15 @@ class UtilisateurController extends Controller
             ->with('success', 'Utilisateur créé avec succès');
     }
 
-    // Formulaire pour modifier un utilisateur
+    // Formulaire pour modifier un utilisateur (accessible à tous pour dev)
     public function edit(Utilisateur $utilisateur)
     {
-        // Vérifie que seul l'utilisateur lui-même ou l'admin peut éditer
-        if(Auth::user()->role !== 'Admin' && Auth::id() !== $utilisateur->id){
-            abort(403, "Accès refusé : vous ne pouvez pas modifier cet utilisateur.");
-        }
-
         return view('utilisateurs.edit', compact('utilisateur'));
     }
 
-    // Mettre à jour un utilisateur
+    // Mettre à jour un utilisateur (accessible à tous pour dev)
     public function update(Request $request, Utilisateur $utilisateur)
     {
-        if(Auth::user()->role !== 'Admin' && Auth::id() !== $utilisateur->id){
-            abort(403, "Accès refusé : vous ne pouvez pas modifier cet utilisateur.");
-        }
-
         $validated = $request->validate([
             'nom' => 'required|string|max:255',
             'email' => 'required|email|unique:utilisateurs,email,' . $utilisateur->id,
@@ -104,14 +84,9 @@ class UtilisateurController extends Controller
             ->with('success', 'Utilisateur mis à jour avec succès');
     }
 
-    // Supprimer un utilisateur
+    // Supprimer un utilisateur (accessible à tous pour dev)
     public function destroy(Utilisateur $utilisateur)
     {
-        // Seul l'utilisateur lui-même ou l'admin peut supprimer
-        if(Auth::user()->role !== 'Admin' && Auth::id() !== $utilisateur->id){
-            abort(403, "Accès refusé : vous ne pouvez pas supprimer cet utilisateur.");
-        }
-
         $utilisateur->delete();
 
         return redirect()->route('utilisateurs.index')

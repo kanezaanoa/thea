@@ -1,0 +1,78 @@
+@startuml
+' THEA - Diagramme d'objets (exemple d'instances runtime)
+
+skinparam backgroundColor #ffffff
+skinparam objectBorderColor #777
+skinparam objectBackgroundColor #f7f7f7
+
+title THEA - Diagramme d'objets (Exemple)
+
+object "Admin: Utilisateur" as admin {
+  id = 1
+  nom = "Admin"
+  email = "admin@thea.tld"
+  role = "Admin"
+}
+
+object "V1: Utilisateur" as vulg {
+  id = 2
+  nom = "Jean"
+  email = "jean@thea.tld"
+  role = "Vulgarisateur"
+}
+
+object "P1: Parcelle" as parcelle {
+  id = 10
+  nom = "Parcelle A"
+  superficie = 2.5
+  colline = "Colline Nord"
+}
+
+object "C1: Catégorie" as cat {
+  id = 3
+  nom = "Thé Vert"
+}
+
+object "Per1: Période" as per {
+  id = 5
+  nom = "Saison 2025-01"
+  dateDebut = "2025-01-01"
+  dateFin = "2025-03-31"
+}
+
+object "F1: Fertilisant" as f1 {
+  id = 7
+  nom = "NPK 20-10-10"
+  quantite = 50
+}
+
+object "F2: Fertilisant" as f2 {
+  id = 8
+  nom = "Urée"
+  quantite = 30
+}
+
+object "Prod1: Production" as prod1 {
+  id = 100
+  id_utilisateur = 2
+  id_periode = 5
+  id_parcelle = 10
+  id_categorie = 3
+  quantite = 200
+  dateRecolte = "2025-03-20"
+  quantiteRecolte = 180
+  created_at = "2025-03-21 10:00:00"
+  updated_at = "2025-03-21 10:00:00"
+}
+
+' Associations (liens Eloquent)
+vulg -- prod1 : id_utilisateur
+parcelle -- prod1 : id_parcelle
+cat -- prod1 : id_categorie
+per -- prod1 : id_periode
+
+' Pivot production_fertilisant (many-to-many)
+prod1 -- f1 : utilise
+prod1 -- f2 : utilise
+
+@enduml

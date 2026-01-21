@@ -36,9 +36,9 @@
                 @enderror
             </div>
 
-            {{-- Date d’expiration --}}
+            {{-- Date d'expiration --}}
             <div>
-                <label for="dateExpiration" class="block text-gray-700 font-semibold mb-2">Date d’expiration</label>
+                <label for="dateExpiration" class="block text-gray-700 font-semibold mb-2">Date d'expiration</label>
                 <input type="date" name="dateExpiration" id="dateExpiration" value="{{ old('dateExpiration') }}"
                     class="w-full border border-gray-300 rounded-lg px-4 py-2 shadow-sm focus:ring-2 focus:ring-green-600 focus:outline-none">
                 @error('dateExpiration')
@@ -49,7 +49,7 @@
             {{-- Quantité disponible --}}
             <div>
                 <label for="quantite" class="block text-gray-700 font-semibold mb-2">Quantité disponible (kg) <span class="text-red-500">*</span></label>
-                <input type="number" name="quantite" id="quantite" min="0" value="{{ old('quantite') }}"
+                <input type="text" name="quantite" id="quantite" value="{{ old('quantite') }}" placeholder="Ex: 7,8 ou 7.8"
                     class="w-full border border-gray-300 rounded-lg px-4 py-2 shadow-sm focus:ring-2 focus:ring-green-600 focus:outline-none"
                     required>
                 @error('quantite')

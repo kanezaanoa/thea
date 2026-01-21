@@ -1,0 +1,167 @@
+@startuml
+skinparam shadowing false
+skinparam SequenceMessageAlign center
+skinparam ParticipantPadding 20
+skinparam BoxPadding 10
+skinparam ArrowColor #555
+skinparam lifeline {
+  BackgroundColor #F9F7D9
+  BorderColor #777
+}
+title THEA — Diagrammes de séquence (complets)
+
+' =========================================================
+' 1) Authentification (S'authentifier)
+' =========================================================
+actor Utilisateur as U
+boundary "UI Web/Mobile" as UI
+control "Service Auth" as Auth
+database "BDD" as DB
+
+U -> UI: Ouvrir écran de connexion
+UI -> U: Formulaire (email, mot de passe)
+U -> UI: Soumettre identifiants
+UI -> Auth: POST /auth/login {email, password}
+Auth -> DB: SELECT utilisateur WHERE email
+DB --> Auth: utilisateur hash_mdp / rôles
+Auth -> Auth: Vérifier mot de passe (hash)
+alt Identifiants valides
+  Auth -> DB: INSERT/UPDATE session / token
+  DB --> Auth: OK
+  Auth --> UI: 200 {token, profil, rôles}
+  UI --> U: Connexion ok (rediriger tableau de bord)
+else Invalide
+  Auth --> UI: 401 erreur
+  UI --> U: Message d'erreur
+end
+
+newpage
+
+' =========================================================
+' 2) Administrateur — Créer un utilisateur
+' =========================================================
+actor Administrateur as Admin
+boundary "UI Admin" as UIA
+control "Service Utilisateur" as UserSrv
+database "BDD" as DBA
+
+Admin -> UIA: Ouvrir "Nouveau utilisateur"
+UIA -> Admin: Formulaire (nom, email, rôle, etc.)
+Admin -> UIA: Saisir + Valider
+UIA -> UserSrv: POST /utilisateurs {données}
+UserSrv -> DBA: Vérifier unicité email
+DBA --> UserSrv: OK
+UserSrv -> DBA: INSERT utilisateur
+DBA --> UserSrv: idUtilisateur
+UserSrv --> UIA: 201 Created {idUtilisateur}
+UIA --> Admin: Confirmation + Profil créé
+
+newpage
+
+' =========================================================
+' 3) Vulgarisateur — Enregistrer une production
+'     (avec table de jointure Production_Fertilisant)
+' =========================================================
+actor Vulgarisateur as Vulga
+boundary "UI Production" as UIP
+control "Service Production" as ProdSrv
+database "BDD" as DBP
+
+Vulga -> UIP: Ouvrir "Nouvelle production"
+UIP -> Vulga: Formulaire (parcelle, type thé, période, quantités, fertilisants)
+Vulga -> UIP: Saisir + Valider
+UIP -> ProdSrv: POST /productions {idparcelle, idthe, dateentree, quantiterecolte, qualiterecolte, fertilisants[]}
+
+group Vérifications de cohérence
+  ProdSrv -> DBP: SELECT parcelle, type_thé, période
+  DBP --> ProdSrv: OK
+end
+
+ProdSrv -> DBP: INSERT production
+DBP --> ProdSrv: idproduction
+
+loop Pour chaque fertilisant sélectionné
+  ProdSrv -> DBP: INSERT Production_Fertilisant {idproduction, idfertilisant}
+  DBP --> ProdSrv: OK
+end
+
+ProdSrv --> UIP: 201 Created {idproduction}
+UIP --> Vulga: Confirmation + Récapitulatif
+
+newpage
+
+' =========================================================
+' 4) Administrateur — Consulter rapports/statistiques
+' =========================================================
+actor Administrateur as Admin2
+boundary "UI Rapports" as UIR
+control "Service Reporting" as RepSrv
+database "Entrepôt/Views" as DWH
+
+Admin2 -> UIR: Ouvrir "Rapports"
+UIR -> RepSrv: GET /rapports?periode=...&filtre=...
+RepSrv -> DWH: SELECT agrégations (productions, parcelles, fertilisants, périodes)
+DWH --> RepSrv: dataset agrégé
+RepSrv --> UIR: 200 {tableaux, graphes}
+UIR --> Admin2: Afficher rapports (tableaux, courbes, export CSV/PDF)
+
+newpage
+
+' =========================================================
+' 5) Deux utilisateurs — Auth, rôles, actions, déconnexion
+' =========================================================
+actor Administrateur as Admin5
+actor Vulgarisateur as Vulga5
+participant "Système" as SYS5
+database "Base de données" as DB5
+
+== Authentification ==
+Admin5 -> SYS5: Ouvrir /login
+Vulga5 -> SYS5: Ouvrir /login
+Admin5 -> SYS5: Saisir email + mot de passe
+Vulga5 -> SYS5: Saisir email + mot de passe
+SYS5 -> SYS5: Valider champs
+
+alt Identifiants valides
+  SYS5 -> DB5: Rechercher utilisateur par email
+  DB5 --> SYS5: Utilisateur {hash, rôle}
+  alt Mot de passe correct
+    SYS5 -> SYS5: Connexion (Auth::login)
+    SYS5 --> Admin5: Accès tableau de bord (rôle=ADMIN)
+    SYS5 --> Vulga5: Accès tableau de bord (rôle=VULGARISATEUR)
+  else incorrect
+    SYS5 --> Admin5: Message d'erreur
+    SYS5 --> Vulga5: Message d'erreur
+  end
+else invalides
+  SYS5 --> Admin5: Erreurs de validation
+  SYS5 --> Vulga5: Erreurs de validation
+end
+
+== Déterminer rôle ==
+SYS5 -> SYS5: Déterminer rôle (Admin / Vulgarisateur)
+
+== Actions Administrateur ==
+box "Actions Admin"
+  Admin5 -> SYS5: Gérer les productions
+  Admin5 -> SYS5: Gérer les utilisateurs
+  Admin5 -> SYS5: Voir les rapports
+  Admin5 -> SYS5: Voir les statistiques
+end
+
+== Actions Vulgarisateur ==
+box "Actions Vulgarisateur"
+  Vulga5 -> SYS5: Gérer les parcelles
+  Vulga5 -> SYS5: Gérer les fertilisants
+  Vulga5 -> SYS5: Gérer les catégories
+  Vulga5 -> SYS5: Gérer les périodes
+  Vulga5 -> SYS5: Voir les rapports
+  Vulga5 -> SYS5: Voir les statistiques
+end
+
+== Déconnexion ==
+Admin5 -> SYS5: Se déconnecter
+SYS5 --> Admin5: Rediriger vers /login
+Vulga5 -> SYS5: Se déconnecter
+SYS5 --> Vulga5: Rediriger vers /login
+@enduml

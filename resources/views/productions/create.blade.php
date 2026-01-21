@@ -75,35 +75,48 @@
 
             <!-- Quantité prévue -->
             <div>
-                <label class="block font-medium mb-1">Quantité prévue</label>
+                <label class="block font-medium mb-1">Quantité prévue(T)</label>
                 <input type="number" name="quantite" min="1" required class="w-full border-gray-300 rounded-lg p-2">
             </div>
 
             <!-- Quantité récoltée -->
             <div>
-                <label class="block font-medium mb-1">Quantité récoltée (optionnelle)</label>
+                <label class="block font-medium mb-1">Quantité récoltée (KG)</label>
                 <input type="number" name="quantiteRecolte" min="0" class="w-full border-gray-300 rounded-lg p-2">
             </div>
 
-            <!-- Date récolte -->
+            <!-- Date récolte
             <div>
                 <label class="block font-medium mb-1">Date récolte</label>
                 <input type="date" name="dateRecolte" class="w-full border-gray-300 rounded-lg p-2">
-            </div>
+            </div>-->
 
             <!-- Fertilisants -->
-        <div>
-    <div>
+       <div class="mt-4">
+    <label class="block font-medium mb-2 text-gray-700">Fertilisants utilisés (Optionnel)</label>
 
-    <label class="block font-medium mb-1">Fertilisants</label>
-                    <select name="id_fertilisant" class="w-full border-gray-300 rounded-lg p-2">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 p-4 bg-gray-50 border border-gray-200 rounded-lg">
+        @foreach($fertilisants as $fertilisant)
+            <label class="flex items-center space-x-3 p-2 bg-white rounded border hover:bg-green-50 cursor-pointer shadow-sm transition">
+                <input type="checkbox"
+                       name="fertilisants[]"
+                       value="{{ $fertilisant->id }}"
+                       {{ (is_array(old('fertilisants')) && in_array($fertilisant->id, old('fertilisants'))) ? 'checked' : '' }}
+                       class="w-5 h-5 text-green-600 border-gray-300 rounded focus:ring-green-500">
 
-                    <option value="">-- Sélectionner --</option>
-                     @foreach($fertilisants as $fertilisant)
-                         <option value="{{ $fertilisant->id }}">{{ $fertilisant->nom }}</option>
-                    @endforeach
-                </select>
-            </div>
+                <div class="flex flex-col">
+                    <span class="text-sm font-semibold text-gray-800">{{ $fertilisant->nom }}</span>
+                    <span class="text-xs text-gray-500">Stock : {{ $fertilisant->quantite }}</span>
+                </div>
+            </label>
+        @endforeach
+
+        @if($fertilisants->isEmpty())
+            <p class="text-sm text-red-500 italic">Aucun fertilisant en stock.</p>
+        @endif
+    </div>
+    <p class="text-xs text-gray-500 mt-2 italic">Cochez les produits pour les ajouter à cette production. Laissez vide si aucun n'est utilisé.</p>
+</div>
 
             <div class="flex justify-end space-x-4 mt-4">
                 <a href="{{ route('productions.index') }}" class="px-4 py-2 rounded bg-gray-300 hover:bg-gray-400">Annuler</a>

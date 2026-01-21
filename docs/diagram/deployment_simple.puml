@@ -1,0 +1,31 @@
+@startuml
+title  — Système Gestion de la Production du Thé
+
+skinparam backgroundColor #ffffff
+skinparam componentStyle rectangle
+skinparam shadowing false
+skinparam ArrowColor #666
+skinparam RoundCorner 12
+
+actor "Administrateur" as Admin
+actor "Vulgarisateur" as Vulga
+
+cloud "Internet" as net
+node "Navigateur Web" as Browser
+
+node "Serveur (Production)" as Server {
+  node "Application Laravel" as App
+}
+
+database "Base de données (MySQL)" as DB
+queue "SMTP (emails)" as SMTP
+
+' Liaisons simples
+Admin --> net
+Vulga --> net
+net --> Browser : HTTP(S)
+Browser --> App : Requêtes HTTP(S)
+App --> DB : SQL
+App --> SMTP : Emails (si activé)
+
+@enduml

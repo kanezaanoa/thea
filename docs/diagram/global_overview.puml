@@ -1,0 +1,96 @@
+@startuml
+' THEA - Global Overview Diagram (Actors, Modules, Flows, Deployment elements)
+
+skinparam backgroundColor #ffffff
+skinparam componentStyle rectangle
+skinparam shadowing false
+
+title THEA - Diagramme Global (Vue d'ensemble)
+
+actor "Administrateur" as Admin
+actor "Vulgarisateur" as Vulga
+
+package "Client" {
+  [Navigateur Web]
+}
+
+package "Serveur" {
+  node "Serveur Web\n(Nginx/Apache)" as Web
+  node "PHP-FPM" as PHP
+  component "Application Laravel" as App {
+    [Routes\n(web.php, auth.php)] as Routes
+    package "Modules (Contrôleurs)" {
+      [Auth] as ModAuth
+      [Dashboard] as ModDash
+      [Productions] as ModProd
+      [Parcelles] as ModParc
+      [Catégories] as ModCat
+      [Périodes] as ModPer
+      [Fertilisants] as ModFert
+      [Rapports] as ModRap
+      [Statistiques] as ModStat
+      [Utilisateurs] as ModUser
+      [Historique] as ModHist
+      [Profil] as ModProfil
+    }
+    database "Eloquent Models" as Models
+  }
+}
+
+database "Base de données\n(MySQL)" as DB
+folder "Stockage fichiers\n(storage/)" as STG
+folder "Assets\n(public/)" as PUB
+queue "SMTP (emails)" as SMTP
+
+' Connexions déploiement
+Admin --> [Navigateur Web]
+Vulga --> [Navigateur Web]
+[Navigateur Web] --> Web
+Web --> PHP
+PHP --> App
+App --> DB
+App --> STG
+App --> PUB
+App --> SMTP
+
+' Routage
+[Navigateur Web] --> Routes : HTTP(S)
+Routes --> ModAuth
+Routes --> ModDash
+Routes --> ModProd
+Routes --> ModParc
+Routes --> ModCat
+Routes --> ModPer
+Routes --> ModFert
+Routes --> ModRap
+Routes --> ModStat
+Routes --> ModUser
+Routes --> ModHist
+Routes --> ModProfil
+
+' Modules vers modèles
+ModProd --> Models
+ModParc --> Models
+ModCat --> Models
+ModPer --> Models
+ModFert --> Models
+ModRap --> Models
+ModStat --> Models
+ModUser --> Models
+ModAuth --> Models
+
+' Rôles et permissions (vue simple)
+Admin -down-> ModUser : CRUD utilisateurs
+Admin -down-> ModProd : Gérer productions
+Admin -down-> ModRap : Voir rapports
+Admin -down-> ModStat : Voir statistiques
+
+Vulga -down-> ModProd : Créer/éditer/supprimer
+Vulga -down-> ModParc : Gérer parcelles
+Vulga -down-> ModFert : Gérer fertilisants
+Vulga -down-> ModCat : Gérer catégories
+Vulga -down-> ModPer : Gérer périodes
+Vulga -down-> ModRap : Voir rapports
+Vulga -down-> ModStat : Voir statistiques
+
+@enduml

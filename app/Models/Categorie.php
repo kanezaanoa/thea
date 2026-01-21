@@ -9,6 +9,8 @@ class Categorie extends Model
 {
     use HasFactory;
 
+    protected $table = 'categories';
+
     // Champs pouvant être remplis en mass-assignment
     protected $fillable = [
         'nom',

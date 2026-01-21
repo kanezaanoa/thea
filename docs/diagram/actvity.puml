@@ -1,0 +1,44 @@
+@startuml
+skinparam backgroundColor #ffffff
+skinparam activity {
+  BackgroundColor #f7f7f7
+  BorderColor #777
+  ArrowColor #333
+}
+
+title Système Gestion de la Production du Thé - Activité (Simplifiée)
+
+start
+:"Authentification utilisateur";
+if (Vérification des identifiants) then (Valide)
+  :Accès au tableau de bord;
+else (Invalide)
+  :Afficher message d'erreur;
+  -[#gray]-> "Authentification utilisateur";
+endif
+
+:Choix du rôle;
+split
+  :Directeur Agronomique;
+  fork
+    :Gérer les productions;
+    :Gérer les utilisateurs;
+    :Voir les rapports;
+    :Voir les statistiques;
+  end fork
+  :Déconnexion;
+split again
+  :Vulgarisateur;
+  fork
+    :Gérer les parcelles;
+    :Gérer les fertilisants;
+    :Gérer les catégories;
+    :Gérer les périodes;
+    :Voir les rapports;
+    :Voir les statistiques;
+  end fork
+  :Déconnexion;
+end split
+
+stop
+@enduml

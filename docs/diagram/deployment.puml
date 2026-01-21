@@ -1,0 +1,41 @@
+@startuml
+' THEA - Deployment Diagram (Laravel app)
+
+skinparam backgroundColor #ffffff
+skinparam componentStyle rectangle
+
+title THEA - Deployment Diagram
+
+actor "Utilisateur\n(Admin / Vulgarisateur)" as user
+
+node "Frontend (Navigateur Web)" as client {
+  node "Navigateur Web" as browser
+}
+
+node "Internet" as internet
+
+node "Serveur (Production)" as server {
+  node "Serveur Web\n(Nginx/Apache)" as web
+  node "PHP Runtime\n(PHP-FPM)" as php
+  node "Application Laravel (Production)" as app {
+    component "Routes\n(web.php, auth.php)" as routes
+    component "Contrôleurs" as ctrls
+    component "Modèles Eloquent" as models
+    folder "Public Assets\n(public/)" as public
+    database "Fichiers\n(storage/)" as storage
+  }
+}
+
+database "Base de données\n(MySQL)" as db
+queue "SMTP / Service Mail" as smtp
+
+user --> browser : HTTP(S)
+browser --> web : Requête HTTP(S)
+web --> php : FPM / FastCGI
+php --> app : Exécution Laravel
+app --> db : SQL (CRUD)
+app --> storage : Lecture/Écriture fichiers
+app --> public : Assets (via build)
+app --> smtp : Envoi d'emails (si configuré)
+
+@enduml

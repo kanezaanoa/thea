@@ -1,0 +1,94 @@
+CHAPITRE V : PRÉSENTATION DE L’APPLICATION
+
+V.1. Introduction
+THEA est une application web de gestion de la production du thé destinée à deux profils d’utilisateurs :
+- Administrateur : gestion des utilisateurs, accès aux rapports et statistiques.
+- Vulgarisateur : enregistrement et suivi des productions, gestion des parcelles, périodes, fertilisants.
+
+Architecture générale :
+- Frontend : Navigateur web.
+- Backend : Application Laravel (PHP) sur serveur web (Nginx/Apache + PHP-FPM).
+- Données : Base MySQL.
+- Services : SMTP (envoi d’e-mails, optionnel).
+
+Cas d’utilisation principaux : authentification, gestion des productions (avec jointure production–fertilisants), gestion des parcelles/périodes, consultation de rapports.
+
+V.2. Outils de développement
+- Langages : PHP (Laravel), JavaScript, HTML, CSS
+- Frameworks/bibliothèques : Laravel (routes, contrôleurs, Eloquent ORM), Blade/Vite
+- Base de données : MySQL (tables : Production, Fertilisant, Parcelle, Période, Production_Fertilisant)
+- Environnement/serveurs : Nginx/Apache, PHP-FPM ; SMTP (optionnel)
+- Modélisation/documentation : PlantUML (cas d’utilisation, classes, séquences, objet, déploiement)
+- IDE/Versionning : VS Code, Git
+- Tests : PHPUnit (unitaires), Postman/Insomnia (API)
+
+V.3. Modèle de cycle de vie du logiciel utilisé
+Modèle : itératif et incrémental (Agile léger).
+
+Étapes :
+- Recueil et clarification des exigences : acteurs (Administrateur, Vulgarisateur), cas d’utilisation.
+- Conception : UML (use case, classes avec relation M:N via table de jointure, séquences, objet, déploiement).
+- Implémentation : routes, contrôleurs, modèles Eloquent, vues Laravel ; rôles via middlewares.
+- Tests : unitaires (PHPUnit), intégration (routes/contrôleurs), vérification via Postman.
+- Déploiement : serveur web (Nginx/Apache + PHP-FPM), configuration MySQL, SMTP optionnel.
+- Amélioration continue : itérations sur schéma, sécurité (auth/autorisation), performances requêtes, clarté des rapports.
+
+Livrables par étape :
+- Exigences : liste des fonctionnalités priorisées.
+- Conception : fichiers .puml et exports PNG/SVG.
+- Implémentation : code Laravel, migrations SQL.
+- Tests : scripts PHPUnit, collections Postman.
+- Déploiement : configuration serveur et guide d’installation.
+
+V.5. Sécurité du logiciel
+- Authentification : mots de passe hachés (bcrypt/argon2), sessions sécurisées, expiration/timeout, déconnexion ; rate limiting/throttle contre brute force.
+- Autorisation (RBAC) : rôles Administrateur/Vulgarisateur ; middlewares d’accès par rôle ; principe du moindre privilège.
+- Protection des entrées/UI : validation serveur (FormRequest), CSRF, échappement HTML (contre XSS), contrôle des uploads (types, taille, scan optionnel).
+- Sécurité des données : requêtes paramétrées (prévention SQLi), journaux sans données sensibles, sauvegardes chiffrées et rétention ; trafic chiffré HTTPS.
+- Secrets et configuration : variables .env hors dépôt, rotation des clés/jetons, permissions minimales sur storage/public.
+- Journalisation et traçabilité : logs applicatifs (INFO/ERROR), audit des actions admin, alertes sur erreurs critiques.
+- Dépendances/surface d’attaque : mises à jour régulières, vérification CVE (composer audit), en-têtes de sécurité (HSTS, X-Frame-Options, CSP).
+- Disponibilité et résilience : stratégie de sauvegarde/restauration testée, monitoring (latence, erreurs 5xx), limitation de débit sur endpoints critiques.
+- Bonnes pratiques OWASP : référence Top 10, revues de code sécurité, scans SAST/DAST (optionnels).
+
+V.6. Manuel utilisateur du logiciel (interfaces et explications)
+Profils : Administrateur, Vulgarisateur.
+
+1) Authentification (URL: /login)
+- Champs : Email, Mot de passe.
+- Actions : Se connecter, Mot de passe oublié (si activé).
+- Messages : Erreurs de validation, Identifiants incorrects.
+- Règles : Tentatives limitées, session avec expiration.
+
+2) Tableau de bord
+- Vue synthétique et raccourcis.
+- Différences : Admin (utilisateurs, rapports), Vulgarisateur (modules métier).
+
+3) Gestion des utilisateurs (Admin)
+- Liste : nom, email, rôle, actions.
+- Nouveau/Éditer : nom, email, rôle, (mot de passe à la création).
+
+4) Gestion des productions (Vulgarisateur)
+- Liste : parcelle, type de thé, période, quantité, qualité, date.
+- Nouvelle : parcelle, type, période, quantité, qualité, date entrée, fertilisants (multi-sélection via table de jointure).
+
+5) Gestion des parcelles
+- Liste et formulaire : nom, localisation, superficie, culture.
+
+6) Gestion des périodes
+- Liste et formulaire : nom, date début, date fin (contrôle de cohérence).
+
+7) Gestion des fertilisants
+- Liste et formulaire : nom, date d’expiration, qualité.
+
+8) Rapports & statistiques (Admin)
+- Paramètres : période, filtres.
+- Sorties : tableaux, graphes, export CSV/PDF (si activé).
+
+9) Profil & sécurité
+- Modifier profil et mot de passe (avec validation).
+
+10) Déconnexion
+- Invalidation de session et redirection vers /login.
+
+(À insérer : schéma PNG d’architecture/déploiement si souhaité.)

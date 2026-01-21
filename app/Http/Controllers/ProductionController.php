@@ -24,15 +24,10 @@ class ProductionController extends Controller
 
         if ($request->has('search') && $request->search != '') {
             $search = $request->search;
-            $query->whereHas('utilisateur', function($q) use ($search) {
-                $q->where('nom', 'like', "%$search%");
-            })->orWhereHas('parcelle', function($q) use ($search) {
-                $q->where('nom', 'like', "%$search%");
-            })->orWhereHas('categorie', function($q) use ($search) {
-                $q->where('nom', 'like', "%$search%");
-            })->orWhereHas('periode', function($q) use ($search) {
-                $q->where('nom', 'like', "%$search%");
-            });
+            $query->whereHas('utilisateur', fn($q) => $q->where('nom', 'like', "%$search%"))
+                  ->orWhereHas('parcelle', fn($q) => $q->where('nom', 'like', "%$search%"))
+                  ->orWhereHas('categorie', fn($q) => $q->where('nom', 'like', "%$search%"))
+                  ->orWhereHas('periode', fn($q) => $q->where('nom', 'like', "%$search%"));
         }
 
         $productions = $query->orderBy('created_at', 'desc')->paginate(15);
@@ -62,16 +57,19 @@ class ProductionController extends Controller
             'id_categorie' => 'required|exists:categories,id',
             'quantite' => 'required|integer|min:1',
             'dateRecolte' => 'nullable|date',
-            'quantiteRecolte' => 'nullable|integer|min:0',
+            'quantiteRecolte' => 'nullable|numeric|min:0',
             'fertilisants' => 'nullable|array',
             'fertilisants.*' => 'exists:fertilisants,id',
         ]);
 
+        if (!empty($validated['quantiteRecolte'])) {
+            $validated['quantiteRecolte'] = str_replace(',', '.', $validated['quantiteRecolte']);
+        }
+
         $production = Production::create($validated);
 
-        if ($request->has('fertilisants')) {
-            $production->fertilisants()->attach($request->fertilisants);
-        }
+        // Attacher fertilisants si présents
+        $production->fertilisants()->sync($request->fertilisants ?? []);
 
         return redirect()->route('productions.index')->with('success', 'Production créée avec succès');
     }
@@ -98,16 +96,19 @@ class ProductionController extends Controller
             'id_categorie' => 'required|exists:categories,id',
             'quantite' => 'required|integer|min:1',
             'dateRecolte' => 'nullable|date',
-            'quantiteRecolte' => 'nullable|integer|min:0',
+            'quantiteRecolte' => 'nullable|numeric|min:0',
             'fertilisants' => 'nullable|array',
             'fertilisants.*' => 'exists:fertilisants,id',
         ]);
 
+        if (!empty($validated['quantiteRecolte'])) {
+            $validated['quantiteRecolte'] = str_replace(',', '.', $validated['quantiteRecolte']);
+        }
+
         $production->update($validated);
 
-        if ($request->has('fertilisants')) {
-            $production->fertilisants()->sync($request->fertilisants);
-        }
+        // ⚡ Synchroniser fertilisants, même si aucun n'est sélectionné
+        $production->fertilisants()->sync($request->fertilisants ?? []);
 
         return redirect()->route('productions.index')->with('success', 'Production mise à jour avec succès');
     }
@@ -115,6 +116,7 @@ class ProductionController extends Controller
     // Supprimer une production
     public function destroy(Production $production)
     {
+        $production->fertilisants()->detach(); // retirer les relations avant suppression
         $production->delete();
 
         return redirect()->route('productions.index')->with('success', 'Production supprimée avec succès');

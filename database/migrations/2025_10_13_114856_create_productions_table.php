@@ -16,7 +16,7 @@ return new class extends Migration
             $table->unsignedBigInteger('id_categorie');   // FK vers categories ou categorie_thes
             $table->integer('quantite')->default(0);     // Quantité prévue
             $table->date('dateRecolte')->nullable();     // Date de récolte
-            $table->integer('quantiteRecolte')->nullable(); // Quantité récoltée
+            $table->double('quantiteRecolte')->nullable();
             $table->timestamps();
 
             // Définition des clés étrangères

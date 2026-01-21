@@ -41,9 +41,9 @@
                     <th class="px-4 py-2">Parcelle</th>
                     <th class="px-4 py-2">Catégorie</th>
                     <th class="px-4 py-2">Période</th>
-                    <th class="px-4 py-2">Quantité prévue</th>
-                    <th class="px-4 py-2">Date récolte</th>
-                    <th class="px-4 py-2">Quantité récoltée</th>
+                    <th class="px-4 py-2">Quantité prévue(T)</th>
+                    <!--th class="px-4 py-2">Date récolte</th-->
+                    <th class="px-4 py-2">Quantité récoltée(KG)</th>
                     <th class="px-4 py-2">Fertilisants</th>
                     <th class="px-4 py-2">Actions</th>
                 </tr>
@@ -56,7 +56,7 @@
                     <td class="px-4 py-2">{{ $production->categorie->nom ?? '-' }}</td>
                     <td class="px-4 py-2">{{ $production->periode->nom ?? '-' }}</td>
                     <td class="px-4 py-2">{{ $production->quantite }}</td>
-                    <td class="px-4 py-2">{{ $production->dateRecolte ?? '-' }}</td>
+                    <!--td class="px-4 py-2">{{ $production->dateRecolte ?? '-' }}</td-->
                     <td class="px-4 py-2">{{ $production->quantiteRecolte ?? '-' }}</td>
                     <td class="px-4 py-2">
                         @if($production->fertilisants->count() > 0)

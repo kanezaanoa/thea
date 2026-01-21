@@ -18,6 +18,8 @@ class Fertilisant extends Model
 
     protected $casts = [
         'dateExpiration' => 'date',
+        
+        'quantite' => 'decimal:2',
     ];
 
     // Relations

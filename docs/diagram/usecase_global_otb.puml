@@ -1,0 +1,43 @@
+@startuml
+left to right direction
+skinparam actorStyle awesome
+skinparam usecase {
+  BackgroundColor #F9F7D9
+  BorderColor #777
+}
+skinparam package {
+  BorderColor #777
+  BackgroundColor #FFFFFF
+}
+skinparam shadowing false
+
+actor "Directeur Agronomique" as Admin
+actor "Vulgarisateur" as Vulga
+Vulga --|> Admin
+
+rectangle "Systeme de la Gestion de la Production Du thé Cas OTB" as System {
+  usecase "Gestion de\nProduction" as UC_Prod
+  usecase "Consulter  les\nrapports" as UC_Ferti
+  usecase "Gestion des\ncategories " as UC_Rapports
+  usecase "Gestion des\nfertilisant du THE" as UC_Cat
+  usecase "Suivie des\nparcelles" as UC_Parcelles
+  usecase "suivie par\nperiode" as UC_Periode
+  usecase "s'authentifier" as UC_Auth
+}
+
+Admin --> UC_Prod
+Admin --> UC_Rapports
+
+Vulga --> UC_Ferti
+Vulga --> UC_Cat
+Vulga --> UC_Parcelles
+Vulga --> UC_Periode
+Vulga --> UC_Rapports
+
+UC_Prod --> UC_Auth : <<include>>
+UC_Rapports --> UC_Auth : <<include>>
+UC_Ferti --> UC_Auth : <<include>>
+UC_Cat --> UC_Auth : <<include>>
+UC_Parcelles --> UC_Auth : <<include>>
+UC_Periode --> UC_Auth : <<include>>
+@enduml

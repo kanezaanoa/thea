@@ -1,0 +1,75 @@
+@startuml
+title THEA - Diagramme d'objets (Exemple)
+skinparam shadowing false
+skinparam object {
+  BackgroundColor #F9F7D9
+  BorderColor #777
+}
+
+object "Admin: Utilisateur" as Admin {
+  id = 1
+  nom = "Admin"
+  email = "admin@thea.tld"
+  role = "Admin"
+}
+
+object "V1: Utilisateur" as V1 {
+  id = 2
+  nom = "Jean"
+  email = "jean@thea.tld"
+  role = "Vulgarisateur"
+}
+
+object "P1: Parcelle" as P1 {
+  id = 10
+  nom = "Parcelle A"
+  superficie = 2.5
+  colline = "Colline Nord"
+}
+
+object "C1: Catégorie" as C1 {
+  id = 3
+  nom = "Thé Vert"
+}
+
+object "Per1: Période" as Per1 {
+  id = 5
+  nom = "Saison 2025-01"
+  dateDebut = "2025-01-01"
+  dateFin = "2025-03-31"
+}
+
+object "Prod1: Production" as Prod1 {
+  id = 100
+  id_utilisateur = 2
+  id_periode = 5
+  id_parcelle = 10
+  id_categorie = 3
+  quantite = 200
+  dateRecolte = "2025-03-20"
+  quantiteRecolte = 180
+  
+}
+
+object "F1: Fertilisant" as F1 {
+  id = 7
+  nom = "NPK 20-10-10"
+  quantite = 50
+}
+
+object "F2:production_fertilisant" as F2 {
+  id = 8
+  nom = "Urée"
+  quantite = 30
+}
+
+' Associations (étiquettes comme sur l’image)
+V1  -- Prod1 : id_utilisateur
+P1  -- Prod1 : id_parcelle
+C1  -- Prod1 : id_categorie
+Per1 -- Prod1 : id_periode
+
+' Utilisation de fertilisants par la production
+Prod1 ..> F1 : utilise
+Prod1 ..> F2 : utilise
+@enduml

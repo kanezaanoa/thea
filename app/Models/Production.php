@@ -23,9 +23,12 @@ class Production extends Model
 
     protected $casts = [
         'dateRecolte' => 'date',
+         'quantiteRecolte' => 'decimal:3
+         ',
     ];
 
     // Relations
+
     public function utilisateur()
     {
         return $this->belongsTo(Utilisateur::class, 'id_utilisateur');
@@ -48,10 +51,16 @@ class Production extends Model
 
     public function fertilisants()
     {
-        return $this->belongsToMany(Fertilisant::class, 'production_fertilisant', 'id_production', 'id_fertilisant');
+        return $this->belongsToMany(
+            Fertilisant::class,
+            'production_fertilisant',
+            'id_production',
+            'id_fertilisant'
+        );
     }
 
     // Accesseurs
+
     public function getTauxRealisationAttribute()
     {
         if ($this->quantite <= 0) {
@@ -62,9 +71,6 @@ class Production extends Model
 
     public function getStatutAttribute()
     {
-        if (!$this->dateRecolte) {
-            return 'En cours';
-        }
-        return 'Récolté';
+        return $this->dateRecolte ? 'Récolté' : 'En cours';
     }
 }

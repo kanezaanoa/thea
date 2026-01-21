@@ -79,33 +79,46 @@
 
             <!-- Quantité prévue -->
             <div>
-                <label class="block font-medium mb-1">Quantité prévue</label>
+                <label class="block font-medium mb-1">Quantité prévue(T)</label>
                 <input type="number" name="quantite" min="1" required value="{{ $production->quantite }}" class="w-full border-gray-300 rounded-lg p-2">
             </div>
 
             <!-- Quantité récoltée -->
             <div>
-                <label class="block font-medium mb-1">Quantité récoltée (optionnelle)</label>
+                <label class="block font-medium mb-1">Quantité récoltée (KG)</label>
                 <input type="number" name="quantiteRecolte" min="0" value="{{ $production->quantiteRecolte }}" class="w-full border-gray-300 rounded-lg p-2">
             </div>
 
-            <!-- Date récolte -->
+            <!-- Date récolte
             <div>
                 <label class="block font-medium mb-1">Date récolte</label>
                 <input type="date" name="dateRecolte" value="{{ $production->dateRecolte }}" class="w-full border-gray-300 rounded-lg p-2">
-            </div>
+            </div>-->
 
-            <!-- Fertilisants -->
-            <div>
-                <label class="block font-medium mb-1">Fertilisants</label>
-                <select name="fertilisants[]" multiple class="w-full border-gray-300 rounded-lg p-2">
-                    @foreach($fertilisants as $fertilisant)
-                        <option value="{{ $fertilisant->id }}" {{ $production->fertilisants->contains($fertilisant->id) ? 'selected' : '' }}>
-                            {{ $fertilisant->nom }}
-                        </option>
-                    @endforeach
-                </select>
-            </div>
+             <!-- Fertilisants -->
+      <div class="mt-4">
+    <label class="block font-bold text-gray-700 mb-2">Fertilisants utilisés</label>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 bg-gray-50 p-4 rounded-lg border border-gray-200">
+        @foreach($fertilisants as $fertilisant)
+            <label class="flex items-center space-x-3 p-2 bg-white rounded border hover:bg-green-50 cursor-pointer shadow-sm transition">
+                <input type="checkbox"
+                       name="fertilisants[]"
+                       value="{{ $fertilisant->id }}"
+                       {{ $production->fertilisants->contains($fertilisant->id) ? 'checked' : '' }}
+                       class="w-5 h-5 text-green-600 rounded border-gray-300 focus:ring-green-500">
+
+                <span class="text-gray-700 font-medium">
+                    {{ $fertilisant->nom }}
+                </span>
+            </label>
+        @endforeach
+    </div>
+
+    <p class="text-xs text-gray-500 mt-2 italic">
+        Cochez pour ajouter, décochez pour enlever. Laissez tout vide si aucun fertilisant n'est utilisé.
+    </p>
+</div>
 
             <div class="flex justify-end space-x-4 mt-4">
                 <a href="{{ route('productions.index') }}" class="px-4 py-2 rounded bg-gray-300 hover:bg-gray-400">Annuler</a>

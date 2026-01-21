@@ -32,8 +32,17 @@ class FertilisantController extends Controller
         $validated = $request->validate([
             'nom' => 'required|string|max:255',
             'dateExpiration' => 'nullable|date',
-            'quantite' => 'required|integer|min:0',
+            'quantite' => 'required|string',
         ]);
+
+        // Convertir la virgule en point et s'assurer que c'est un nombre valide
+        $quantite = str_replace(',', '.', $validated['quantite']);
+
+        if (!is_numeric($quantite) || $quantite < 0) {
+            return back()->withErrors(['quantite' => 'La quantité doit être un nombre positif'])->withInput();
+        }
+
+        $validated['quantite'] = $quantite;
 
         Fertilisant::create($validated);
         return redirect()->route('fertilisants.index')->with('success', 'Fertilisant ajouté avec succès');
@@ -49,8 +58,17 @@ class FertilisantController extends Controller
         $validated = $request->validate([
             'nom' => 'required|string|max:255',
             'dateExpiration' => 'nullable|date',
-            'quantite' => 'required|integer|min:0',
+            'quantite' => 'required|string',
         ]);
+
+        // Convertir la virgule en point et s'assurer que c'est un nombre valide
+        $quantite = str_replace(',', '.', $validated['quantite']);
+
+        if (!is_numeric($quantite) || $quantite < 0) {
+            return back()->withErrors(['quantite' => 'La quantité doit être un nombre positif'])->withInput();
+        }
+
+        $validated['quantite'] = $quantite;
 
         $fertilisant->update($validated);
 

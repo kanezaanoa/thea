@@ -27,7 +27,7 @@
             {{-- Nom de la période --}}
             <div>
                 <label for="nom" class="block text-gray-700 font-semibold mb-2">
-                    Nom de la période <span class="text-red-500">*</span>
+                    ANNÉE DE LA PÉRIODE <span class="text-red-500">*</span>
                 </label>
                 <input type="text" name="nom" id="nom" value="{{ old('nom') }}"
                        class="w-full border border-gray-300 rounded-lg px-4 py-2 shadow-sm focus:ring-2 focus:ring-green-600 focus:outline-none"

@@ -1,0 +1,124 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam class {
+  BackgroundColor #F9F7D9
+  BorderColor #777
+}
+
+'==================== Classes domaine ====================
+class Parcelle {
+  +idparcelle : int
+  +nomparcelle : string
+  +logitude : string
+  +superficie : string
+  +culture : string
+  --
+  +creerParcelle() : void
+  +modifierParcelle() : void
+  +supprimerParcelle() : void
+  +consulterParcelle() : void
+}
+
+class Production {
+  +idproduction : int
+  +idutilisateur : int
+  +idparcelle : int
+  +quantite : string
+  +dateRecolte : string
+  +qualiterecolte : string
+
+  --
+  +enregistrerProduction() : void
+  +modifierProduction() : void
+  +supprimerProduction() : void
+  +consulterProduction() : void
+  +calculerRendement() : float
+}
+
+class Type_The {
+  +idthe : int
+  +nomthe : string
+  --
+  +ajouterThe() : void
+  +modifierThe() : void
+  +supprimerThe() : void
+  +consulterThe() : void
+}
+
+class Fertilisant {
+  +idfertilisant : int
+  +nomFertilisant : string
+  +dateExpiration : date
+  +qualite : string
+  --
+  +ajouterFertilisant() : void
+  +modifierFertilisant() : void
+  +supprimerFertilisant() : void
+  +consulterFertilisant() : void
+}
+
+class Periode {
+  +idperiode : int
+  +DateDebut : date
+  +Datefin : date
+  +Nomperiode : string
+  --
+  +creerPeriode() : void
+  +modifierPeriode() : void
+  +supprimerPeriode() : void
+  +consulterPeriode() : void
+}
+
+' Table d’association (optionnelle pour matérialiser N..N)
+class Production_Fertilisant {
+  +idfertilisant : int
+  +idproduction : int
+}
+
+'==================== Utilisateurs ====================
+class UTILISATEUR {
+  +idutilisateur : int
+  +nomutilisateur : string
+  +Email : string
+  +Password : string
+  +Telephone : string
+  +adresse : string
+  --
+  +login() : boolean
+  +logout() : void
+  +modifierProfil() : void
+  +consulterProfil() : void
+}
+
+class Vulgarisateur {
+  +role : string
+  +acces : string
+  --
+  +enregistrerProduction() : void
+  +consulterProduction() : void
+  +consellerProduction() : void
+}
+
+class Administrateur {
+  +role : string
+  +acces : string
+  +attribuId : int
+  --
+  +ajouterUtilisateur() : void
+  +supprimerUtilisateur(id:int) : void
+  +modifierUtilisateur() : void
+  +consulterStatistiques() : void
+}
+
+'==================== Héritage ====================
+UTILISATEUR <|-- Vulgarisateur
+
+'==================== Associations ====================
+Utilisateur "1" -- "0..*" Production : enregistre >
+Parcelle "1" -- "0..*" Production : parcelle >
+TypeThe "1" -- "0..*" Production : type >
+Periode "1" -- "0..*" Production : période >
+Production "1" -- "0..*" ProductionFertilisant : production_fertilisant >
+Fertilisant "1" -- "0..*" ProductionFertilisant : production_fertilisant >
+@enduml

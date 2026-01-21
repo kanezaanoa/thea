@@ -9,6 +9,8 @@ class Parcelle extends Model
 {
     use HasFactory;
 
+    protected $table = 'parcelles';
+
     protected $fillable = [
         'nom',
         'longitude',

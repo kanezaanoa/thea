@@ -1,0 +1,81 @@
+@startuml
+title THEA - Diagramme de déploiement et flux (Production)
+
+skinparam backgroundColor #ffffff
+skinparam componentStyle rectangle
+skinparam shadowing false
+skinparam ArrowColor #666
+
+actor "Administrateur" as Admin
+actor "Vulgarisateur" as Vulga
+
+cloud "Internet" as net
+
+node "Navigateur Web" as browser
+
+node "Serveur (Production)" as server {
+  node "Serveur Web\n(Nginx/Apache)" as web
+  node "PHP Runtime\n(PHP-FPM)" as php
+  node "Application Laravel (Production)" as app {
+    component "Routes\n(web.php, auth.php)" as routes
+    component "Middlewares\n(auth, csrf, roles)" as mws
+    component "Contrôleurs" as ctrls
+    component "Modèles Eloquent" as models
+    folder "Public Assets\n(public/)" as public
+    database "Fichiers\n(storage/)" as storage
+  }
+}
+
+database "Base de données (MySQL)" as db
+queue "SMTP / Service Mail" as smtp
+
+' ==================== Liens d'infrastructure ====================
+Admin --> net
+Vulga --> net
+net --> browser : HTTP(S)
+browser --> web : Requête HTTP(S)
+web --> php : FPM / FastCGI
+php --> app : Exécution Laravel
+
+app --> db : SQL (CRUD)
+app --> storage : Lecture/écriture
+app --> public : Assets (via build)
+app --> smtp : Envoi d'emails (optionnel)
+
+' ==================== Flux fonctionnels (exemples) ====================
+' Authentification
+Admin --> browser : Ouvrir /login
+Vulga --> browser : Ouvrir /login
+browser --> routes : POST /auth/login
+routes --> mws : CSRF + throttle
+mws --> ctrls : AuthController@login
+ctrls --> db : SELECT utilisateur(email)
+db --> ctrls : {hash, rôle}
+ctrls --> browser : 200 {token, rôle}
+
+' Listing des productions
+Vulga --> browser : GET /productions
+browser --> routes : GET /productions
+routes --> mws : auth + roles
+mws --> ctrls : ProductionController@index
+ctrls --> models : Production (Eloquent)
+models --> db : SELECT * FROM productions
+db --> models : rows
+models --> ctrls
+ctrls --> browser : 200 JSON/HTML
+
+' Création d'une production + jointure fertilisants
+Vulga --> browser : POST /productions {parcelle, the, periode, quantites, fertilisants[]}
+browser --> routes : POST /productions
+   
+
+' Rapports & Statistiques (Admin)
+Admin --> browser : GET /rapports?periode=...
+browser --> routes : GET /rapports
+routes --> mws : auth + role=Admin
+mws --> ctrls : ReportController@index
+ctrls --> db : SELECT agrégations/vues
+db --> ctrls : dataset
+ctrls --> browser : 200 Graphes/Tableaux
+
+@enduml

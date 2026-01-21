@@ -1,0 +1,56 @@
+@startuml
+' THEA - Use Case Diagram: Administrateur (Détaillé)
+
+skinparam backgroundColor #ffffff
+skinparam usecaseBorderColor #555
+skinparam usecaseBackgroundColor #f7f7f7
+skinparam actorStyle awesome
+left to right direction
+
+title THEA - Cas d'utilisation (Administrateur)
+
+actor "Administrateur" as Admin
+
+rectangle "Systeme Gestion de la Production Du thé Cas OTB" as System {
+  usecase UC_Login as "S'authentifier"
+  
+
+  ' Productions
+  usecase UC_Prod as "Gérer les productions"
+  usecase UC_Prod_C as "Créer production"
+  usecase UC_Prod_U as "Mettre à jour production"
+  usecase UC_Prod_D as "Supprimer production"
+  usecase UC_Prod_S as "Rechercher/Consulter production"
+
+  ' Utilisateurs
+  usecase UC_Users as "Gérer les utilisateurs"
+  usecase UC_Users_C as "Créer utilisateur"
+  usecase UC_Users_U as "Mettre à jour utilisateur"
+  usecase UC_Users_D as "Supprimer utilisateur"
+  usecase UC_Users_S as "Rechercher/Consulter utilisateur"
+
+  ' Rapports/Statistiques
+  usecase UC_Rap as "Voir les rapports"
+  usecase UC_Stats as "Voir les statistiques"
+}
+
+' Includes
+UC_Prod --> UC_Prod_C : <<include>>
+UC_Prod --> UC_Prod_U : <<include>>
+UC_Prod --> UC_Prod_D : <<include>>
+UC_Prod --> UC_Prod_S : <<include>>
+
+UC_Users --> UC_Users_C : <<include>>
+UC_Users --> UC_Users_U : <<include>>
+UC_Users --> UC_Users_D : <<include>>
+UC_Users --> UC_Users_S : <<include>>
+
+' Associations
+Admin --> UC_Login
+Admin --> UC_Profile
+Admin --> UC_Prod
+Admin --> UC_Users
+Admin --> UC_Rap
+Admin --> UC_Stats
+
+@enduml

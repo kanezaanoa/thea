@@ -1,0 +1,41 @@
+CHAPITRE V : PRÉSENTATION DE L’APPLICATION
+
+V.1. Introduction
+THEA est une application web de gestion de la production du thé destinée à deux profils d’utilisateurs :
+- Administrateur : gestion des utilisateurs, accès aux rapports et statistiques.
+- Vulgarisateur : enregistrement et suivi des productions, gestion des parcelles, périodes, fertilisants.
+
+Architecture générale :
+- Frontend : Navigateur web.
+- Backend : Application Laravel (PHP) sur serveur web (Nginx/Apache + PHP-FPM).
+- Données : Base MySQL.
+- Services : SMTP (envoi d’e-mails, optionnel).
+
+Cas d’utilisation principaux : authentification, gestion des productions (avec jointure production–fertilisants), gestion des parcelles/périodes, consultation de rapports.
+
+V.2. Outils de développement
+- Langages : PHP (Laravel), JavaScript, HTML, CSS
+- Frameworks/bibliothèques : Laravel (routes, contrôleurs, Eloquent ORM), Blade/Vite
+- Base de données : MySQL (tables : Production, Fertilisant, Parcelle, Période, Production_Fertilisant)
+- Environnement/serveurs : Nginx/Apache, PHP-FPM ; SMTP (optionnel)
+- Modélisation/documentation : PlantUML (cas d’utilisation, classes, séquences, objet, déploiement)
+- IDE/Versionning : VS Code, Git
+- Tests : PHPUnit (unitaires), Postman/Insomnia (API)
+
+V.3. Modèle de cycle de vie du logiciel utilisé
+Modèle : itératif et incrémental (Agile léger).
+
+Étapes :
+- Recueil et clarification des exigences : acteurs (Administrateur, Vulgarisateur), cas d’utilisation.
+- Conception : UML (use case, classes avec relation M:N via table de jointure, séquences, objet, déploiement).
+- Implémentation : routes, contrôleurs, modèles Eloquent, vues Laravel ; rôles via middlewares.
+- Tests : unitaires (PHPUnit), intégration (routes/contrôleurs), vérification via Postman.
+- Déploiement : serveur web (Nginx/Apache + PHP-FPM), configuration MySQL, SMTP optionnel.
+- Amélioration continue : itérations sur schéma, sécurité (auth/autorisation), performances requêtes, clarté des rapports.
+
+Livrables par étape :
+- Exigences : liste des fonctionnalités priorisées.
+- Conception : fichiers .puml et exports PNG/SVG.
+- Implémentation : code Laravel, migrations SQL.
+- Tests : scripts PHPUnit, collections Postman.
+- Déploiement : configuration serveur et guide d’installation.

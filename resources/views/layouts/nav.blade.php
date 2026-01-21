@@ -3,10 +3,11 @@
         <div class="flex justify-between items-center py-4">
 
             <!-- Logo et liens -->
-            <div class="flex items-center space-x-8">
-                <a href="{{ route('dashboard') }}" class="text-white text-2xl font-bold">
-                    🍃 Gestion de Thé
-                </a>
+<div class="flex items-center space-x-8">
+    <a href="{{ route('dashboard') }}" class="flex items-center text-white text-2xl font-bold">
+        <img src="{{ asset('images/otb_logo.jpg') }}" alt="OTB Logo" class="h-10 w-10 mr-2">
+        Gestion de Thé
+    </a>
 
                 <div class="hidden md:flex space-x-4">
                     <!-- Dashboard accessible à tous -->
@@ -14,7 +15,7 @@
                         Tableau de Bord
                     </a>
 
-                    @if(Auth::user()->role === 'Admin')
+                    @if(auth()->check() && strtolower(trim(Auth::user()->role)) === 'admin')
                         <!-- Liens Admin -->
                         <a href="{{ route('productions.index') }}" class="text-white hover:bg-green-600 px-3 py-2 rounded transition">
                             Productions
@@ -26,7 +27,7 @@
                             Rapports
                         </a>
 
-                    @elseif(Auth::user()->role === 'Vulgarisateur')
+                    @elseif(auth()->check() && strtolower(trim(Auth::user()->role)) === 'vulgarisateur')
                         <!-- Liens Vulgarisateur -->
                         <a href="{{ route('parcelles.index') }}" class="text-white hover:bg-green-600 px-3 py-2 rounded transition">
                             Parcelles

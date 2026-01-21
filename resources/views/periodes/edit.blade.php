@@ -27,7 +27,7 @@
                     <div class="space-y-4">
                         <div>
                             <label for="nom" class="block text-sm font-medium text-gray-700 mb-2">
-                                Nom de la Période <span class="text-red-500">*</span>
+                                ANNÉE DE LA PÉRIODE <span class="text-red-500">*</span>
                             </label>
                             <input type="text" name="nom" id="nom" value="{{ old('nom', $periode->nom) }}" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent" placeholder="Ex: Saison Sèche 2025">
                             @error('nom')

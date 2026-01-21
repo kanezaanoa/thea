@@ -1,0 +1,44 @@
+@startuml
+' THEA - Simplified Activity Diagram: Créer une Production
+
+skinparam backgroundColor #ffffff
+skinparam activity {
+  BackgroundColor #fdfdfd
+  BorderColor #777
+  ArrowColor #333
+}
+
+title THEA - Créer une Production (Simplifié)
+
+partition "Utilisateur (Vulgarisateur)" {
+  start
+  :Aller à /productions/create;
+  :Remplir le formulaire
+   (utilisateur, période,
+    parcelle, catégorie,
+    quantité, date, fertilisants);
+  :Soumettre le formulaire;
+}
+
+partition "Système" {
+  :Vérifier authentification + rôle;
+  :Charger listes (périodes,
+    parcelles, catégories,
+    fertilisants, utilisateurs);
+  :Valider les champs;
+  if (Validation OK ?) then (oui)
+    :Créer Production;
+    if (Fertilisants sélectionnés ?) then (oui)
+      :Associer fertilisants (pivot);
+    else (non)
+      :Continuer;
+    endif
+    :Rediriger vers /productions (succès);
+  else (non)
+    :Renvoyer erreurs de validation;
+    -[#gray]-> Retour au formulaire;
+  endif
+  stop
+}
+
+@enduml
